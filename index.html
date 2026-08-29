@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MNR El Alto — Propuesta estratégica y tecnológica</title>
+<meta name="description" content="Dos plataformas digitales para captar juventudes, formar liderazgos emergentes y modernizar el pensamiento político del MNR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070b;
+  --bg-1:#0d0d14;
+  --bg-2:#131320;
+  --pink:#e6127f;
+  --pink-2:#ff4fa8;
+  --pink-deep:#5c0a37;
+  --gold:#cda03f;
+  --gold-2:#efd07f;
+  --cream:#f6efe4;
+  --grey:#a8a2b3;
+  --grey-dim:#6c6778;
+  --line:rgba(246,239,228,0.10);
+  --line-strong:rgba(205,160,63,0.35);
+  --radius:18px;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Manrope',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:var(--pink);color:#fff}
+
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  opacity:.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+.eyebrow{
+  font-family:'Bebas Neue',sans-serif;
+  letter-spacing:.22em;
+  font-size:13px;
+  color:var(--gold-2);
+  text-transform:uppercase;
+}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  background:rgba(7,7,11,0.72);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(230,18,127,.45))}
+.brand span{font-family:'Fraunces',serif;font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--cream)}
+.brand small{display:block;font-family:'Manrope',sans-serif;font-size:10px;letter-spacing:.14em;color:var(--grey);text-transform:uppercase}
+
+.nav-links{display:none;gap:26px;list-style:none;margin:0;padding:0;font-size:13.5px}
+.nav-links a{text-decoration:none;color:var(--grey);transition:color .25s;position:relative;padding:6px 0}
+.nav-links a:hover{color:var(--cream)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--pink-2);transition:width .25s}
+.nav-links a:hover::after{width:100%}
+
+.burger{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--cream);cursor:pointer}
+.burger span,.burger span::before,.burger span::after{content:"";display:block;width:18px;height:1.5px;background:var(--cream);position:relative;transition:.25s}
+.burger span::before{position:absolute;top:-6px}
+.burger span::after{position:absolute;top:6px}
+.burger.open span{background:transparent}
+.burger.open span::before{transform:rotate(45deg);top:0}
+.burger.open span::after{transform:rotate(-45deg);top:0}
+
+.mobile-menu{
+  max-height:0; overflow:hidden; transition:max-height .35s ease;
+  background:rgba(10,10,16,0.98); border-bottom:1px solid var(--line);
+}
+.mobile-menu.open{max-height:520px}
+.mobile-menu ul{list-style:none;margin:0;padding:8px 24px 20px;display:flex;flex-direction:column}
+.mobile-menu a{display:block;padding:12px 0;text-decoration:none;color:var(--grey);border-bottom:1px solid var(--line);font-size:15px}
+.mobile-menu a:active{color:var(--pink-2)}
+
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--pink),var(--gold));z-index:60;width:0%;transition:width .1s linear}
+
+@media(min-width:900px){
+  .nav-links{display:flex}
+  .burger,.mobile-menu{display:none}
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;
+  padding:120px 20px 80px;
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;inset:-20%;
+  background:
+    radial-gradient(45% 38% at 50% 18%, rgba(230,18,127,.30), transparent 70%),
+    radial-gradient(35% 30% at 80% 70%, rgba(205,160,63,.16), transparent 70%),
+    radial-gradient(35% 30% at 15% 75%, rgba(92,10,55,.55), transparent 70%);
+  filter:blur(10px);
+  z-index:0;
+  animation:drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift{ from{transform:translateY(-2%) scale(1)} to{transform:translateY(2%) scale(1.04)} }
+.hero-beams{
+  position:absolute; inset:0; z-index:0; opacity:.5;
+  background:repeating-conic-gradient(from 200deg at 50% -10%, rgba(255,255,255,0.05) 0deg 1deg, transparent 1deg 6deg);
+  mask-image:radial-gradient(60% 60% at 50% 0%, black, transparent 75%);
+}
+.hero-content{position:relative;z-index:2;max-width:840px}
+.hero-seal{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 18px 8px 10px;border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:rgba(230,18,127,.07);
+  margin-bottom:34px;
+  animation:fadein .9s ease both;
+}
+.hero-seal img{height:26px;width:auto}
+.hero-seal span{font-family:'Bebas Neue';letter-spacing:.16em;font-size:12px;color:var(--gold-2)}
+
+.hero-logo{
+  width:118px;height:118px;object-fit:contain;margin:0 auto 28px;
+  filter:drop-shadow(0 0 40px rgba(230,18,127,.55)) drop-shadow(0 0 90px rgba(205,160,63,.25));
+  animation:fadein 1s ease .1s both, float 6s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.hero h1{
+  font-size:clamp(34px,7vw,68px);
+  line-height:1.06;
+  font-weight:700;
+  margin:0 0 20px;
+  background:linear-gradient(180deg,#ffffff 10%,var(--cream) 55%,var(--gold-2) 130%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:fadein 1s ease .2s both;
+  text-wrap:balance;
+}
+.hero p.sub{
+  font-size:clamp(15px,2.4vw,19px);
+  color:var(--grey);
+  max-width:620px;margin:0 auto 40px;line-height:1.6;
+  animation:fadein 1s ease .3s both;
+}
+.hero-quote{
+  position:relative;
+  max-width:680px;margin:0 auto 40px;padding:28px 26px;
+  border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));
+  border:1px solid var(--line-strong);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
+  animation:fadein 1s ease .4s both;
+}
+.hero-quote:before{content:"“";position:absolute;top:-6px;left:16px;font-family:'Fraunces';font-size:64px;color:var(--pink-2);opacity:.5}
+.hero-quote p{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(16px,2.6vw,22px);line-height:1.45;margin:0;color:var(--cream)}
+
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;
+  font-size:12.5px;color:var(--grey-dim);letter-spacing:.02em;
+  animation:fadein 1s ease .5s both;
+}
+.hero-meta b{color:var(--grey)}
+.hero-actions{margin-top:38px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadein 1s ease .6s both}
+
+@keyframes fadein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--grey-dim);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  animation:fadein 1s ease .8s both;
+}
+.scroll-cue .dot{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);position:relative;overflow:hidden}
+.scroll-cue .dot::after{content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--pink-2);animation:scrolldown 2s ease-in-out infinite}
+@keyframes scrolldown{0%{top:-100%}60%,100%{top:100%}}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  appearance:none;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 26px;border-radius:999px;
+  font-family:'Manrope';font-weight:700;font-size:14px;letter-spacing:.01em;
+  text-decoration:none;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{
+  color:#1a0410;
+  background:linear-gradient(135deg,var(--gold-2),var(--pink-2));
+  box-shadow:0 12px 30px -10px rgba(230,18,127,.6);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(230,18,127,.75)}
+.btn-ghost{
+  color:var(--cream);
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--line-strong);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.07);border-color:var(--gold)}
+
+/* ---------- SECTIONS ---------- */
+section{position:relative;padding:88px 0;z-index:1}
+.section-alt{background:linear-gradient(180deg,transparent,rgba(230,18,127,.035) 30%,rgba(230,18,127,.035) 70%,transparent)}
+.divider{height:1px;width:100%;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+
+.head{max-width:720px;margin:0 0 44px}
+.head.center{margin-left:auto;margin-right:auto;text-align:center}
+.head .eyebrow{margin-bottom:14px}
+.head h2{font-size:clamp(26px,4.4vw,42px);font-weight:700;margin:0 0 16px;line-height:1.12;color:var(--cream)}
+.head p{color:var(--grey);font-size:16px;line-height:1.7;margin:0}
+.lede{font-size:17px;line-height:1.75;color:var(--grey);max-width:820px}
+.lede + .lede{margin-top:16px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+.card{
+  position:relative;
+  border-radius:var(--radius);
+  padding:28px 26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid var(--line);
+  overflow:hidden;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s, box-shadow .4s;
+}
+.card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(140deg,var(--gold) 0%,transparent 30%,transparent 70%,var(--pink) 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  opacity:0; transition:opacity .4s;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(230,18,127,.35)}
+.card:hover::before{opacity:.7}
+.card .icon{font-size:26px;margin-bottom:16px;display:inline-block;filter:drop-shadow(0 0 10px rgba(230,18,127,.5))}
+.card h3{font-size:18px;margin:0 0 10px;color:var(--cream);font-weight:600;font-family:'Manrope'}
+.card p{margin:0;color:var(--grey);font-size:14.5px;line-height:1.65}
+.card .tag{
+  display:inline-block;margin-bottom:14px;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--pink-2);font-family:'Bebas Neue';
+}
+
+/* ---------- OBJETIVO ---------- */
+.objetivo-card{
+  border-radius:26px;padding:48px clamp(24px,5vw,56px);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(230,18,127,.18), transparent 60%),
+    linear-gradient(160deg,var(--bg-2),var(--bg-1));
+  border:1px solid var(--line-strong);
+  text-align:center;
+}
+.objetivo-card p{font-family:'Fraunces';font-weight:500;font-size:clamp(18px,3vw,26px);line-height:1.5;color:var(--cream);margin:0 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{
+  padding:8px 16px;border-radius:999px;font-size:12.5px;letter-spacing:.05em;
+  border:1px solid var(--line-strong);color:var(--gold-2);background:rgba(205,160,63,.07);
+}
+
+/* ---------- COMPARE (debates vs territorial) ---------- */
+.compare{display:grid;grid-template-columns:1fr;gap:16px;margin-top:36px}
+@media(min-width:760px){.compare{grid-template-columns:repeat(2,1fr)}}
+.compare-item{
+  display:flex;gap:14px;padding:18px 20px;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+}
+.compare-item .num{font-family:'Fraunces';font-weight:700;color:var(--pink-2);font-size:20px;flex-shrink:0}
+.compare-item p{margin:0;font-size:14.5px;color:var(--grey);line-height:1.6}
+
+/* ---------- CAROUSEL ---------- */
+.carousel-wrap{margin-top:8px}
+.carousel{
+  display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:10px 4px 26px;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.carousel::-webkit-scrollbar{display:none}
+.carousel .slide{
+  scroll-snap-align:start;flex:0 0 82%;max-width:360px;
+}
+@media(min-width:640px){.carousel .slide{flex:0 0 46%}}
+@media(min-width:1000px){.carousel .slide{flex:0 0 30%}}
+.slide-card{
+  height:100%;border-radius:20px;padding:30px 24px;
+  background:linear-gradient(165deg,rgba(230,18,127,.10),rgba(255,255,255,.02));
+  border:1px solid var(--line-strong);
+  display:flex;flex-direction:column;gap:14px;
+}
+.slide-num{
+  font-family:'Bebas Neue';font-size:38px;color:transparent;
+  -webkit-text-stroke:1.4px var(--gold);letter-spacing:.02em;
+}
+.slide-card h3{margin:0;font-size:18px;color:var(--cream)}
+.slide-card p{margin:0;font-size:14px;color:var(--grey);line-height:1.65}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:4px}
+.dots span{width:6px;height:6px;border-radius:50%;background:var(--line-strong);transition:.3s}
+.dots span.active{background:var(--pink-2);width:20px;border-radius:4px}
+
+.callout{
+  margin-top:40px;padding:26px 28px;border-radius:16px;
+  border-left:3px solid var(--gold);
+  background:rgba(205,160,63,.06);
+}
+.callout p{margin:0;font-size:15px;color:var(--grey);line-height:1.75}
+.callout strong{color:var(--cream)}
+
+/* ---------- TIMELINE / HOJA DE RUTA ---------- */
+.timeline{margin-top:20px}
+.phase{
+  display:grid;grid-template-columns:auto 1fr;gap:20px;
+  padding:26px 0;border-bottom:1px solid var(--line);
+  position:relative;
+}
+.phase:last-child{border-bottom:none}
+.phase-badge{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces';font-weight:700;font-size:18px;
+  background:linear-gradient(140deg,var(--pink),var(--pink-deep));
+  box-shadow:0 0 0 4px rgba(230,18,127,.12), 0 10px 26px -10px rgba(230,18,127,.7);
+}
+.phase-body h3{margin:0 0 4px;font-size:18px;color:var(--cream);font-family:'Manrope';font-weight:700}
+.phase-body .dur{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);font-family:'Bebas Neue';margin-bottom:8px;display:inline-block}
+.phase-body p{margin:0;color:var(--grey);font-size:14.5px;line-height:1.65}
+
+/* ---------- RECURSOS ---------- */
+.res-row{
+  display:grid;grid-template-columns:1fr;gap:6px;
+  padding:20px 22px;border-radius:14px;background:rgba(255,255,255,.025);
+  border:1px solid var(--line);margin-bottom:12px;
+}
+@media(min-width:760px){.res-row{grid-template-columns:1.1fr 2.4fr auto;align-items:center;gap:18px}}
+.res-row h4{margin:0;font-size:15.5px;color:var(--cream);font-weight:700}
+.res-row p{margin:0;font-size:14px;color:var(--grey);line-height:1.55}
+.badge{
+  justify-self:start;padding:5px 13px;border-radius:999px;font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;font-family:'Bebas Neue';white-space:nowrap;
+}
+.badge.alta{background:rgba(230,18,127,.16);color:var(--pink-2);border:1px solid rgba(230,18,127,.4)}
+.badge.media{background:rgba(205,160,63,.14);color:var(--gold-2);border:1px solid rgba(205,160,63,.4)}
+.badge.continua{background:rgba(255,255,255,.06);color:var(--grey);border:1px solid var(--line-strong)}
+
+/* ---------- METRICAS ---------- */
+.stat{
+  padding:30px 24px;border-radius:18px;text-align:center;
+  background:linear-gradient(160deg,rgba(230,18,127,.10),rgba(255,255,255,.015));
+  border:1px solid var(--line-strong);
+}
+.stat .num{font-family:'Fraunces';font-weight:800;font-size:clamp(30px,5vw,44px);
+  background:linear-gradient(135deg,var(--gold-2),var(--pink-2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  line-height:1;margin-bottom:10px}
+.stat .lbl{font-size:13px;color:var(--grey);line-height:1.5}
+
+/* ---------- GOBERNANZA / RIESGOS ---------- */
+.list-check{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.list-check li{display:flex;gap:14px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.list-check .ic{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:rgba(205,160,63,.15);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:14px}
+.list-check p{margin:0;color:var(--grey);font-size:14.5px;line-height:1.65}
+
+.risk{display:grid;gap:14px;grid-template-columns:1fr;margin-top:6px}
+@media(min-width:760px){.risk{grid-template-columns:repeat(2,1fr)}}
+.risk-item{padding:22px;border-radius:16px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.risk-item .r{font-size:13.5px;color:var(--pink-2);font-weight:700;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}
+.risk-item .m{font-size:13.5px;color:var(--grey);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.risk-item .arrow{color:var(--gold)}
+
+/* ---------- CONCLUSION ---------- */
+.final{
+  border-radius:28px;padding:clamp(36px,7vw,70px) clamp(20px,5vw,60px);
+  text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(80% 100% at 50% 0%, rgba(230,18,127,.22), transparent 60%),
+    linear-gradient(180deg,var(--bg-2),var(--bg));
+  border:1px solid var(--line-strong);
+}
+.final h2{font-size:clamp(24px,4vw,34px);margin:0 0 20px;color:var(--cream)}
+.final p{color:var(--grey);font-size:15.5px;line-height:1.8;max-width:760px;margin:0 auto 34px}
+.final-quote{font-family:'Fraunces';font-style:italic;font-weight:500;font-size:clamp(19px,3.4vw,28px);color:var(--gold-2);max-width:760px;margin:0 auto;line-height:1.5}
+
+/* ---------- FOOTER ---------- */
+footer{padding:56px 0 34px;border-top:1px solid var(--line);position:relative;z-index:1}
+.foot-top{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand img{height:38px;filter:drop-shadow(0 0 12px rgba(230,18,127,.4))}
+.foot-brand div{font-family:'Fraunces';font-weight:700;font-size:15px}
+.foot-brand small{display:block;font-family:'Manrope';font-size:11px;color:var(--grey-dim);letter-spacing:.06em}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;font-size:12px;color:var(--grey-dim);padding-top:20px;border-top:1px solid var(--line)}
+
+.back-top{
+  position:fixed;bottom:22px;right:22px;z-index:40;
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--gold-2),var(--pink-2));
+  color:#1a0410;font-weight:800;border:none;cursor:pointer;
+  box-shadow:0 14px 30px -10px rgba(230,18,127,.6);
+  opacity:0;pointer-events:none;transform:translateY(10px);transition:.35s;
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+
+@media(min-width:760px){
+  section{padding:120px 0}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important}
+}
+
+@media print{
+  .nav,.back-top,.scroll-cue,.hero-actions{display:none!important}
+  body{background:#fff;color:#111}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand">
+      <img src="https://static.wixstatic.com/media/d00cad_b10bcfcdb1f44c7da9dc7ed405f5a657~mv2.png" alt="Logo MNR">
+      <span>MNR<small>El Alto · Propuesta Digital</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#diagnostico">Diagnóstico</a></li>
+      <li><a href="#debates">Debates</a></li>
+      <li><a href="#educativa">Educativa</a></li>
+      <li><a href="#hoja-ruta">Hoja de ruta</a></li>
+      <li><a href="#metricas">Métricas</a></li>
+      <li><a href="#riesgos">Riesgos</a></li>
+    </ul>
+    <button class="btn btn-primary" style="display:none" id="printBtnDesktop" onclick="window.print()">🖨️ Imprimir</button>
+    <button class="burger" id="burger" aria-label="Abrir menú"><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#presentacion">01 · Presentación</a></li>
+      <li><a href="#diagnostico">02 · Diagnóstico</a></li>
+      <li><a href="#objetivo">03 · Objetivo general</a></li>
+      <li><a href="#debates">04 · Plataforma de Debates</a></li>
+      <li><a href="#educativa">05 · Plataforma Educativa</a></li>
+      <li><a href="#tecnologia">06 · Arquitectura</a></li>
+      <li><a href="#hoja-ruta">07 · Hoja de ruta</a></li>
+      <li><a href="#recursos">08 · Recursos</a></li>
+      <li><a href="#metricas">09 · Métricas</a></li>
+      <li><a href="#gobernanza">10 · Gobernanza</a></li>
+      <li><a href="#riesgos">11 · Riesgos</a></li>
+      <li><a href="#conclusion">12 · Conclusión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-beams" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-seal">
+      <img src="https://static.wixstatic.com/media/d00cad_b10bcfcdb1f44c7da9dc7ed405f5a657~mv2.png" alt="">
+      <span>Movimiento Nacionalista Revolucionario</span>
+    </div>
+    <img class="hero-logo" src="https://static.wixstatic.com/media/d00cad_b10bcfcdb1f44c7da9dc7ed405f5a657~mv2.png" alt="Logo del MNR">
+    <h1>Propuesta estratégica<br>y tecnológica</h1>
+    <p class="sub">Dos plataformas digitales para captar juventudes, formar liderazgos emergentes y modernizar el pensamiento político del MNR — desde El Alto hacia todo el eje troncal.</p>
+    <div class="hero-quote">
+      <p>“No se trata de darle una Bolivia mejor a nuestras futuras generaciones, sino de darle a Bolivia mejores generaciones futuras.”</p>
+    </div>
+    <div class="hero-meta">
+      <span><b>Presentado por:</b> Iber Atahuichi — Departamental</span>
+      <span><b>Área tecnológica:</b> Marce</span>
+      <span><b>Fecha:</b> Agosto 2026</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#presentacion" class="btn btn-primary">👁️ Ver la propuesta</a>
+      <button class="btn btn-ghost" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Desplázate</span><span class="dot"></span></div>
+</header>
+
+<main>
+
+<!-- 01 PRESENTACION -->
+<section id="presentacion">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">01 · Presentación</span>
+      <h2>Propósito de este documento</h2>
+    </div>
+    <p class="lede reveal">Este documento plantea, ante la dirección del MNR en la ciudad de El Alto, un proyecto tecnológico y estratégico compuesto por dos plataformas digitales complementarias: una <b style="color:var(--cream)">Plataforma de Debates</b> orientada a captar juventudes y liderazgos emergentes, y una <b style="color:var(--cream)">Plataforma Educativa e Histórica</b> propia del partido, orientada a formar conciencia nacionalista y a contrarrestar de manera activa la narrativa doctrinaria del masismo.</p>
+    <p class="lede reveal">Ambas herramientas buscan modernizar la imagen del MNR y trasladar al entorno digital un trabajo que, hasta hoy, se realiza casi exclusivamente de forma territorial, a pie, con alto costo humano y económico y sin garantía de retorno político medible. El objetivo es doble: ordenar y justificar técnicamente el proyecto para su aprobación política interna, y entregar una hoja de ruta clara — un paso a paso — para iniciar su ejecución de inmediato una vez autorizado.</p>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- 02 DIAGNOSTICO -->
+<section id="diagnostico" class="section-alt">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">02 · Diagnóstico</span>
+      <h2>El problema que resolvemos</h2>
+      <p>El trabajo de captación territorial tradicional — visitas casa por casa, brigadas, actos masivos de convocatoria — sigue siendo válido, pero presenta tres limitaciones estructurales que esta propuesta busca resolver sin reemplazarlo, sino complementarlo.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <span class="icon">💸</span>
+        <h3>Costo elevado y difícil de sostener</h3>
+        <p>Moviliza recursos humanos y económicos de forma constante, sin que exista un canal digital propio que capitalice ese esfuerzo en el tiempo.</p>
+      </div>
+      <div class="card reveal">
+        <span class="icon">📉</span>
+        <h3>Retorno no planificado</h3>
+        <p>La captación territorial no siempre se traduce en una base de datos, en liderazgos identificados o en un embudo de formación posterior; el contacto se pierde una vez terminado el evento.</p>
+      </div>
+      <div class="card reveal">
+        <span class="icon">📵</span>
+        <h3>Desconexión generacional</h3>
+        <p>La juventud boliviana de hoy consume información y construye identidad política principalmente en entornos digitales, un terreno donde el MNR aún no tiene presencia estructurada.</p>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <p><strong>La respuesta</strong> no es abandonar el trabajo territorial, sino dotarlo de una infraestructura tecnológica que lo haga medible, escalable y sostenible, y que abra una puerta de entrada propia para la juventud que hoy no se siente convocada por los métodos tradicionales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 OBJETIVO -->
+<section id="objetivo">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">03 · Objetivo general</span>
+    </div>
+    <div class="objetivo-card reveal">
+      <p>Desarrollar e implementar, desde la ciudad de El Alto y con proyección a La Paz, Cochabamba y Santa Cruz, un ecosistema digital del MNR compuesto por una Plataforma de Debates y una Plataforma Educativa/Histórica, que permita captar y formar juventudes y liderazgos emergentes de manera planificada, medible y sostenible — instalando en el imaginario colectivo una identidad nacionalista moderna, alejada de la doctrina masista y orientada al futuro.</p>
+      <div class="chips">
+        <span class="chip">🏔️ El Alto</span>
+        <span class="chip">🏙️ La Paz</span>
+        <span class="chip">🌄 Cochabamba</span>
+        <span class="chip">🌴 Santa Cruz</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- 04 DEBATES -->
+<section id="debates" class="section-alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">04 · Componente 1</span>
+      <h2>Plataforma de Debates</h2>
+      <p>Un espacio digital donde jóvenes de distintas ciudades, municipios, cantones, unidades educativas y universidades de Bolivia compiten y se forman a través de debates estructurados sobre temas de ciudad, país y actualidad. Sustituye — y en el mediano plazo supera — el trabajo de captación puerta a puerta, porque convierte cada participante en un dato, un contacto y un potencial liderazgo identificado desde el primer momento.</p>
+    </div>
+
+    <span class="eyebrow reveal" style="display:block;margin-bottom:16px">Funcionalidades principales</span>
+    <div class="grid g3">
+      <div class="card reveal"><span class="icon">📝</span><h3>Registro por zona</h3><p>Participantes por distrito, colegio o universidad, con perfil de intereses y habilidades.</p></div>
+      <div class="card reveal"><span class="icon">🏆</span><h3>Torneos temáticos</h3><p>Ciudad, economía, historia, medio ambiente e institucionalidad, con fases eliminatorias.</p></div>
+      <div class="card reveal"><span class="icon">📊</span><h3>Ranking público</h3><p>Sistema de puntaje con reconocimiento visible a los mejores debatientes.</p></div>
+      <div class="card reveal"><span class="icon">🎓</span><h3>Panel de jueces</h3><p>Militantes y aliados del MNR que evalúan y, a la vez, detectan talento.</p></div>
+      <div class="card reveal"><span class="icon">🎥</span><h3>Contenido viral</h3><p>Transmisión o resumen en video de los mejores debates, pensado para redes.</p></div>
+      <div class="card reveal"><span class="icon">🗂️</span><h3>Base de datos</h3><p>Registro centralizado de participantes, exportable para estructura política.</p></div>
+    </div>
+
+    <span class="eyebrow reveal" style="display:block;margin:44px 0 4px">Por qué reemplaza con ventaja al método territorial</span>
+    <div class="compare">
+      <div class="compare-item reveal"><span class="num">01</span><p>Cada participante deja un registro: nombre, contacto, zona y tema de interés — algo que el trabajo a pie rara vez logra sistematizar.</p></div>
+      <div class="compare-item reveal"><span class="num">02</span><p>El costo marginal de sumar un nuevo participante es prácticamente cero, frente al costo por persona de una brigada territorial.</p></div>
+      <div class="compare-item reveal"><span class="num">03</span><p>El propio contenido generado (los debates) se convierte en material de difusión, con retorno adicional en visibilidad.</p></div>
+      <div class="compare-item reveal"><span class="num">04</span><p>Permite identificar liderazgo real por mérito — quién argumenta mejor, quién convoca, quién lidera — en lugar de asignarlo por cercanía o antigüedad.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 EDUCATIVA -->
+<section id="educativa">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">05 · Componente 2</span>
+      <h2>Plataforma Educativa e Histórica del MNR</h2>
+      <p>Una plataforma digital propia del partido donde se imparte, de forma atractiva para la juventud, la historia del MNR, sus valores fundacionales y — de manera central — las vivencias, anécdotas y experiencias personales de militantes relevantes y no relevantes del partido, incluyendo especialmente testimonios de quienes vivieron persecución política. El propósito de fondo es doble: construir una conciencia nacionalista del siglo XXI y ofrecer un contrarrelato frente a la doctrina masista instalada en amplios sectores de la población.</p>
+    </div>
+
+    <span class="eyebrow reveal" style="display:block;margin-bottom:6px">Estructura de contenido</span>
+    <div class="carousel-wrap reveal">
+      <div class="carousel" id="eduCarousel">
+        <div class="slide"><div class="slide-card"><span class="slide-num">01</span><h3>🕰️ Historia viva</h3><p>Línea de tiempo interactiva del MNR — de la Revolución de 1952 al presente — narrada con lenguaje contemporáneo, no académico.</p></div></div>
+        <div class="slide"><div class="slide-card"><span class="slide-num">02</span><h3>🎙️ Voces y testimonios</h3><p>Videos cortos y podcasts de militantes, dirigentes y ciudadanos comunes sobre su experiencia personal con el partido, incluyendo persecución política bajo gobiernos populistas.</p></div></div>
+        <div class="slide"><div class="slide-card"><span class="slide-num">03</span><h3>🕊️ Memoria de la persecución</h3><p>Espacio dedicado a documentar, con nombre y rostro, casos de exilio, hostigamiento o represión — recientes y verificables — como argumento vivo frente a la narrativa oficialista.</p></div></div>
+        <div class="slide"><div class="slide-card"><span class="slide-num">04</span><h3>💡 Ideario siglo XXI</h3><p>Módulos breves que traducen los principios históricos del MNR a los desafíos actuales del país, sin caer en lenguaje doctrinario o panfletario.</p></div></div>
+        <div class="slide"><div class="slide-card"><span class="slide-num">05</span><h3>🤝 Comunidad</h3><p>Espacio para que los propios jóvenes suban sus reflexiones, generen debate y se apropien del contenido.</p></div></div>
+      </div>
+      <div class="dots" id="eduDots"></div>
+    </div>
+
+    <div class="callout reveal">
+      <p><strong>Enfoque de comunicación:</strong> el tono debe ser cercano, humano y aspiracional, no doctrinario ni confrontativo en la forma, aunque sí firme en el fondo. El contraste con el relato masista se construye a través de historias reales y verificables — no de consignas — porque es ese tipo de contenido el que genera credibilidad y conexión emocional con una juventud que desconfía de la política tradicional.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- 06 TECNOLOGIA -->
+<section id="tecnologia" class="section-alt">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">06 · Arquitectura</span>
+      <h2>Base tecnológica común</h2>
+      <p>Ambas plataformas comparten una misma base técnica para optimizar costos y tiempos de desarrollo.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal"><span class="icon">📱</span><h3>Responsivo, mobile-first</h3><p>Acceso desde celular — el dispositivo principal de la juventud boliviana — con evolución posible a app ligera.</p></div>
+      <div class="card reveal"><span class="icon">🛠️</span><h3>Panel administrativo único</h3><p>El equipo de comunicación del MNR gestiona contenido, torneos y testimonios sin depender de terceros.</p></div>
+      <div class="card reveal"><span class="icon">🗄️</span><h3>Base de datos centralizada</h3><p>Contactos integrables a futuro con herramientas de estructura y militancia.</p></div>
+      <div class="card reveal"><span class="icon">📈</span><h3>Métricas en tiempo real</h3><p>Participación, alcance y zonas de mayor o menor presencia, para decisiones de estructura con datos.</p></div>
+      <div class="card reveal"><span class="icon">🎨</span><h3>Identidad visual moderna</h3><p>Colores y símbolos del partido, con estética actual — no de archivo de partido.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 HOJA DE RUTA -->
+<section id="hoja-ruta">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">07 · Hoja de ruta</span>
+      <h2>Paso a paso de la ejecución</h2>
+      <p>La ejecución se plantea en cinco fases, pensadas para mostrar resultados tempranos y sostener el respaldo político interno desde el primer mes.</p>
+    </div>
+    <div class="timeline">
+      <div class="phase reveal">
+        <div class="phase-badge">0</div>
+        <div class="phase-body"><span class="dur">3 semanas</span><h3>Aprobación y diseño</h3><p>Validación política interna, definición de identidad visual, arquitectura de información y presupuesto final.</p></div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-badge">1</div>
+        <div class="phase-body"><span class="dur">6 semanas</span><h3>Desarrollo MVP</h3><p>Plataforma de Debates (versión piloto) + Plataforma Educativa (módulo de Historia y primeros testimonios).</p></div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-badge">2</div>
+        <div class="phase-body"><span class="dur">4 semanas</span><h3>Piloto en El Alto</h3><p>Primer torneo de debates distrital, carga de contenido inicial, formación de moderadores y embajadores juveniles.</p></div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-badge">3</div>
+        <div class="phase-body"><span class="dur">8 semanas</span><h3>Escalamiento</h3><p>Apertura a las 14 zonas/distritos de El Alto, integración de testimonios de militantes perseguidos, campaña de difusión.</p></div>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-badge">4</div>
+        <div class="phase-body"><span class="dur">Permanente</span><h3>Consolidación nacional</h3><p>Réplica del modelo en el eje troncal, métricas consolidadas, gobernanza definitiva y sostenibilidad financiera.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- 08 RECURSOS -->
+<section id="recursos" class="section-alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">08 · Recursos necesarios</span>
+      <h2>Qué se requiere para ejecutar</h2>
+      <p>El detalle presupuestario específico (montos) se desarrollará en un anexo técnico una vez validado el alcance del proyecto por la dirección departamental. Todos los costos serán cubiertos por los responsables del brazo tecnológico de la ciudad de El Alto.</p>
+    </div>
+    <div class="reveal">
+      <div class="res-row"><h4>💻 Desarrollo tecnológico</h4><p>Diseño y programación de ambas plataformas (web + app ligera), hosting y seguridad.</p><span class="badge alta">Alta</span></div>
+      <div class="res-row"><h4>🎬 Producción de contenido</h4><p>Grabación de testimonios, edición audiovisual, redacción de módulos históricos.</p><span class="badge alta">Alta</span></div>
+      <div class="res-row"><h4>👥 Equipo humano</h4><p>Coordinador digital, community managers, moderadores de debate, soporte técnico.</p><span class="badge alta">Alta</span></div>
+      <div class="res-row"><h4>📣 Difusión y captación</h4><p>Pauta en redes, activaciones en universidades e institutos de El Alto.</p><span class="badge media">Media</span></div>
+      <div class="res-row"><h4>🧑‍🏫 Formación de embajadores</h4><p>Talleres presenciales breves para líderes juveniles que replican el uso de la plataforma.</p><span class="badge media">Media</span></div>
+      <div class="res-row"><h4>🔧 Mantenimiento y evolución</h4><p>Actualizaciones, nuevos módulos, nuevas plataformas futuras.</p><span class="badge continua">Continua</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 METRICAS -->
+<section id="metricas">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">09 · Métricas de éxito</span>
+      <h2>Metas del primer semestre</h2>
+    </div>
+    <div class="grid g3">
+      <div class="stat reveal"><div class="num">500</div><div class="lbl">Jóvenes registrados en la Plataforma de Debates en El Alto</div></div>
+      <div class="stat reveal"><div class="num">8</div><div class="lbl">Torneos distritales — uno por macro distrito o zona priorizada</div></div>
+      <div class="stat reveal"><div class="num">40</div><div class="lbl">Liderazgos emergentes identificados y activados</div></div>
+      <div class="stat reveal"><div class="num">25</div><div class="lbl">Testimonios de militantes cargados en la Plataforma Educativa</div></div>
+      <div class="stat reveal"><div class="num">1.500</div><div class="lbl">Usuarios activos mensuales en la plataforma educativa</div></div>
+      <div class="stat reveal"><div class="num">-60%</div><div class="lbl">Costo por joven captado, frente al método territorial tradicional</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- 10 GOBERNANZA -->
+<section id="gobernanza" class="section-alt">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">10 · Gobernanza y sostenibilidad</span>
+      <h2>Cómo se sostiene en el tiempo</h2>
+    </div>
+    <ul class="list-check reveal">
+      <li><span class="ic">✓</span><p>Un coordinador digital único, con reporte directo a la dirección departamental, responsable de ambas plataformas.</p></li>
+      <li><span class="ic">✓</span><p>Un comité editorial breve (2-3 personas) que valida el contenido histórico y los testimonios antes de su publicación, cuidando rigor y verificabilidad.</p></li>
+      <li><span class="ic">✓</span><p>Los embajadores juveniles identificados en la Plataforma de Debates pasan a integrar, de forma natural, la estructura de formación de liderazgos del partido.</p></li>
+      <li><span class="ic">✓</span><p>Revisión mensual de métricas junto a la dirección, para ajustar contenido y foco territorial según resultados.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 11 RIESGOS -->
+<section id="riesgos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">11 · Riesgos y mitigación</span>
+      <h2>Lo que puede fallar, y cómo lo resolvemos</h2>
+    </div>
+    <div class="risk reveal">
+      <div class="risk-item"><div class="r">⚠️ Baja adopción inicial</div><div class="m"><span class="arrow">→</span> Lanzamiento anclado en un torneo presencial de alto impacto en un distrito piloto.</div></div>
+      <div class="risk-item"><div class="r">⚠️ Percepción de contenido poco creíble</div><div class="m"><span class="arrow">→</span> Priorizar testimonios reales y verificables por encima de mensajes genéricos.</div></div>
+      <div class="risk-item"><div class="r">⚠️ Dependencia de una sola persona</div><div class="m"><span class="arrow">→</span> Formar desde el inicio un pequeño equipo de soporte y a los propios embajadores juveniles.</div></div>
+      <div class="risk-item"><div class="r">⚠️ Riesgos de seguridad digital</div><div class="m"><span class="arrow">→</span> Hosting seguro, respaldo de datos y protocolos básicos de moderación de contenido.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- 12 CONCLUSION -->
+<section id="conclusion">
+  <div class="wrap">
+    <div class="final reveal">
+      <span class="eyebrow">12 · Conclusión</span>
+      <h2 style="margin-top:18px">Un modelo replicable, desde El Alto</h2>
+      <p>Esta propuesta no busca reemplazar el trabajo territorial que ha sostenido históricamente al MNR, sino dotarlo de una infraestructura digital que lo haga más eficiente, medible y capaz de conectar con una generación que hoy vive y decide en el entorno digital. Se trata de construir, desde El Alto, un modelo replicable a nivel nacional: una forma moderna de hacer política nacionalista, que forme liderazgo por mérito y que enfrente la narrativa masista no con consignas, sino con historia real, testimonios verificables y una propuesta de futuro concreta.</p>
+      <p class="final-quote">“No darle una Bolivia mejor a nuestras futuras generaciones,<br>sino darle a Bolivia mejores generaciones futuras.”</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="https://static.wixstatic.com/media/d00cad_b10bcfcdb1f44c7da9dc7ed405f5a657~mv2.png" alt="Logo MNR">
+        <div>MOVIMIENTO NACIONALISTA REVOLUCIONARIO<small>Dirección Departamental · Ciudad de El Alto</small></div>
+      </div>
+      <button class="btn btn-ghost" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+    <div class="foot-bottom">
+      <span>Presentado por Iber Atahuichi — Departamental · Ing. Juan Huanca - Ing. Limbert Paucara — Área tecnológica - El Alto.</span>
+      <span>Copyright©2026. by MNR. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Volver arriba">↑</button>
+
+<script>
+// Progress bar
+const progress = document.getElementById('progress');
+function updateProgress(){
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progress.style.width = scrolled + '%';
+  document.getElementById('backTop').classList.toggle('show', h.scrollTop > 700);
+}
+document.addEventListener('scroll', updateProgress, {passive:true});
+updateProgress();
+
+// Mobile menu
+const burger = document.getElementById('burger');
+const menu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  menu.classList.toggle('open');
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('open'); menu.classList.remove('open');
+}));
+
+// Back to top
+document.getElementById('backTop').addEventListener('click', () => {
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Educativa carousel dots
+const eduCarousel = document.getElementById('eduCarousel');
+const eduDots = document.getElementById('eduDots');
+const slides = eduCarousel.querySelectorAll('.slide');
+slides.forEach((_, i) => {
+  const d = document.createElement('span');
+  if(i===0) d.classList.add('active');
+  d.addEventListener('click', () => slides[i].scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'}));
+  eduDots.appendChild(d);
+});
+eduCarousel.addEventListener('scroll', () => {
+  const idx = Math.round(eduCarousel.scrollLeft / (slides[0].offsetWidth + 18));
+  [...eduDots.children].forEach((d,i) => d.classList.toggle('active', i===idx));
+}, {passive:true});
+
+// Subtle 3D tilt on cards (pointer devices only)
+if(window.matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `translateY(-6px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+}
+</script>
+</body>
+</html>
